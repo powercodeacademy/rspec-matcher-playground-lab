@@ -16,4 +16,8 @@ describe ShoppingCart do
   it "can add items to the cart" do 
     expect(ShoppingCart.new.add_item(milk)).to include(milk) 
   end
+
+  it "cannot be checked out if empty" do 
+    expect { ShoppingCart.new.checkout! }.to raise_error("Cart is empty")
+  end
 end
