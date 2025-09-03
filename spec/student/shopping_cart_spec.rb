@@ -8,4 +8,8 @@ describe ShoppingCart do
   it "is a ShoppingCart instance" do 
     expect(ShoppingCart.new.class).to eq(ShoppingCart) 
   end
+
+  it "starts with an empty cart" do 
+    expect(ShoppingCart.new.empty?).to be_truthy 
+  end
 end
