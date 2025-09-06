@@ -20,5 +20,13 @@ describe ShoppingCart do
     subject.add_item(milk)
     expect(subject.items).to include(bread, milk)
   end
+
+  it 'raises error if you try to add an item after checkout' do
+    subject.add_item(bread)
+    subject.checkout!   
+    expect { subject.add_item(milk) }.to raise_error('Cart already checked out')
+  end
+
+
   
 end
