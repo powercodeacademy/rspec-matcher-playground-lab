@@ -27,6 +27,7 @@ describe ShoppingCart do
     expect { subject.add_item(milk) }.to raise_error('Cart already checked out')
   end
 
-
-  
+  it 'cart total to change when new item is added' do
+    expect{ subject.add_item(bread)}.to change{ subject.total }.by(5)
+  end
 end
