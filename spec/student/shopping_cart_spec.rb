@@ -14,4 +14,11 @@ describe ShoppingCart do
     subject.remove_item(bread)
     expect(subject.items.empty?).to be_truthy
   end
+
+  it 'confirms specific items are in cart' do
+    subject.add_item(bread)
+    subject.add_item(milk)
+    expect(subject.items).to include(bread, milk)
+  end
+  
 end
