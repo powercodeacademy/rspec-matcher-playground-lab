@@ -8,4 +8,10 @@ describe ShoppingCart do
     subject.add_item(milk)
     expect(subject.total).to eq(11)
   end
+
+  it 'confirms if cart is empty' do
+    subject.add_item(bread)
+    subject.remove_item(bread)
+    expect(subject.items.empty?).to be_truthy
+  end
 end
